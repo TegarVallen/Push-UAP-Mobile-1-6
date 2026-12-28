@@ -58,6 +58,18 @@ export function formatTanggal(tanggal: Date): string {
   return tanggal.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
+// LOOP for: ubah kembali "Sel, 29 Des" menjadi Date, untuk menjadwalkan pengingat
+export function cariTanggalJadwal(jadwal: string): Date | undefined {
+  for (let i = 0; i <= 7; i++) {
+    const tanggal = new Date();
+    tanggal.setDate(tanggal.getDate() + i);
+    if (formatTanggal(tanggal) === jadwal) {
+      return tanggal;
+    }
+  }
+  return undefined;
+}
+
 // LOOP for: buat pilihan tanggal mulai besok, contoh "Sel, 29 Des"
 export function buatPilihanJadwal(jumlahHari: number): string[] {
   const pilihan: string[] = [];
