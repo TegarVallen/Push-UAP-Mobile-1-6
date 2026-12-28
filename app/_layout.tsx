@@ -18,6 +18,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ title: 'KOSMOVE', headerShown: false }} />
         <Stack.Screen name="layanan/[id]" options={{ title: 'Detail layanan' }} />
         <Stack.Screen name="pesan" options={{ title: 'Form pemesanan' }} />
+        <Stack.Screen name="riwayat" options={{ title: 'Riwayat pesanan' }} />
         <Stack.Screen name="sukses" options={{ title: 'Pesanan dibuat', headerShown: false }} />
       </Stack>
     </>

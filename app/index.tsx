@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KartuBarang } from '../components/KartuBarang';
 import { KartuLayanan } from '../components/KartuLayanan';
@@ -45,6 +45,10 @@ export default function Beranda() {
         </View>
         <Text style={styles.judul}>Jasa & layanan pindahan kos</Text>
         <Text style={styles.subjudul}>Dari kos lama ke kos baru, barangmu kami yang urus.</Text>
+
+        <Pressable accessibilityRole="button" onPress={() => router.push('/riwayat')} style={[styles.tombolGaris, { marginTop: 18 }]}>
+          <Text style={styles.tombolGarisTeks}>Riwayat pesanan</Text>
+        </Pressable>
 
         <TextInput
           accessibilityLabel="Cari layanan"
