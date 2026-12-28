@@ -96,6 +96,20 @@ export const styles = StyleSheet.create({
   },
   tombolGarisTeks: { color: warna.gelap, fontSize: 15, fontWeight: '800', textAlign: 'center' },
 
+  // Tombol akses perangkat (lokasi dan kontak)
+  tombolIkon: {
+    alignItems: 'center',
+    borderColor: warna.gelap,
+    borderRadius: 10,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 8,
+    justifyContent: 'center',
+    minHeight: 44,
+  },
+
+  fotoBesar: { borderRadius: 10, height: 180, marginBottom: 8, width: '100%' },
+
   // Kotak pencarian dan input form
   input: {
     backgroundColor: warna.putih,

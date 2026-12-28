@@ -16,13 +16,35 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.WRITE_CONTACTS"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "KOSMOVE memakai lokasimu untuk mengisi alamat kos lama."
+        }
+      ],
+      [
+        "expo-contacts",
+        {
+          "contactsPermission": "KOSMOVE membaca kontak yang kamu pilih sebagai penerima barang."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "KOSMOVE memakai kamera untuk memotret barang pindahan.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "kosmove"
   }
