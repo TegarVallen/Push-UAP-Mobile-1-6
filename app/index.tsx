@@ -1,20 +1,25 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import type { ReactElement } from 'react';
-import { Alert, FlatList, ScrollView, Text, View } from 'react-native';
+import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KartuBarang } from '../components/KartuBarang';
 import { KartuLayanan } from '../components/KartuLayanan';
-import { styles } from '../constants/styles';
-import { daftarBarang, daftarLayanan, langkahPemesanan } from '../data/kosmove';
+import { StatusBuka } from '../components/StatusBuka';
+import { styles, warna } from '../constants/styles';
+import { daftarBarang, langkahPemesanan } from '../data/kosmove';
 import type { Layanan } from '../types/kosmove';
-import { formatRupiah, hitungTotalBerat, rekomendasiKendaraan } from '../utils/kosmove';
+import { hitungTotalBerat, rekomendasiKendaraan, saringLayanan } from '../utils/kosmove';
 
 export default function Beranda() {
-  const sedangBuka: boolean = true;
+  const router = useRouter();
+  const [kataCari, setKataCari] = useState(''); // useState: isi kotak pencarian
+  const hasilCari = saringLayanan(kataCari);
   const totalBerat = hitungTotalBerat(daftarBarang);
 
-  // CUSTOM FUNCTION: dijalankan saat tombol Pesan ditekan
-  const pesanLayanan = (layanan: Layanan): void => {
-    Alert.alert('Pesan layanan', `${layanan.nama}\n${formatRupiah(layanan.harga)}`);
+  // push(): buka halaman detail di atas beranda
+  const bukaDetail = (layanan: Layanan): void => {
+    router.push({ pathname: '/layanan/[id]', params: { id: layanan.id } });
   };
 
   // LOOP for: mengisi array tampilan sebelum return
@@ -32,32 +37,31 @@ export default function Beranda() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.baris}>
           <Text style={styles.merek}>KOSMOVE</Text>
-          {/* INLINE STYLE: warna berubah sesuai status buka */}
-          <Text
-            style={{
-              backgroundColor: sedangBuka ? '#DCFCE7' : '#FEE2E2',
-              color: sedangBuka ? '#166534' : '#991B1B',
-              borderRadius: 14,
-              fontWeight: '700',
-              overflow: 'hidden',
-              paddingHorizontal: 12,
-              paddingVertical: 5,
-            }}
-          >
-            {sedangBuka ? 'Buka hari ini' : 'Tutup hari ini'}
-          </Text>
+          <StatusBuka />
         </View>
         <Text style={styles.judul}>Jasa & layanan pindahan kos</Text>
         <Text style={styles.subjudul}>Dari kos lama ke kos baru, barangmu kami yang urus.</Text>
 
+        <TextInput
+          accessibilityLabel="Cari layanan"
+          onChangeText={setKataCari}
+          placeholder="Cari layanan, misalnya packing"
+          placeholderTextColor={warna.abu}
+          style={[styles.input, { marginTop: 18 }]}
+          value={kataCari}
+        />
+
         {/* LOOP map(): satu objek menjadi satu kartu */}
-        <Text style={styles.section}>Layanan kami ({daftarLayanan.length})</Text>
-        {daftarLayanan.map((layanan) => (
-          <KartuLayanan key={layanan.id} layanan={layanan} onPesan={pesanLayanan} />
+        <Text style={styles.section}>Layanan kami ({hasilCari.length})</Text>
+        {hasilCari.map((layanan) => (
+          <KartuLayanan key={layanan.id} layanan={layanan} onPilih={bukaDetail} />
         ))}
+        {hasilCari.length === 0 ? (
+          <Text style={styles.kosong}>Layanan tidak ditemukan. Coba kata lain, misalnya kasur.</Text>
+        ) : null}
 
         <Text style={styles.section}>Contoh barang pindahan</Text>
         <FlatList

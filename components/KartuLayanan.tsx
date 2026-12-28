@@ -6,10 +6,10 @@ import { formatRupiah, getInfoKategori } from '../utils/kosmove';
 
 type Props = {
   layanan: Layanan;
-  onPesan: (layanan: Layanan) => void;
+  onPilih: (layanan: Layanan) => void;
 };
 
-export function KartuLayanan({ layanan, onPesan }: Props) {
+export function KartuLayanan({ layanan, onPilih }: Props) {
   const kategori = getInfoKategori(layanan.kategori);
 
   return (
@@ -34,11 +34,11 @@ export function KartuLayanan({ layanan, onPesan }: Props) {
         <Text style={styles.harga}>{formatRupiah(layanan.harga)}</Text>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={`Pesan ${layanan.nama}`}
-          onPress={() => onPesan(layanan)}
+          accessibilityLabel={`Lihat ${layanan.nama}`}
+          onPress={() => onPilih(layanan)}
           style={({ pressed }) => [styles.tombol, { opacity: pressed ? 0.75 : 1 }]}
         >
-          <Text style={styles.tombolTeks}>Pesan</Text>
+          <Text style={styles.tombolTeks}>Lihat</Text>
         </Pressable>
       </View>
     </View>
