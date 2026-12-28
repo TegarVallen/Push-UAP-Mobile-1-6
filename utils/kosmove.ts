@@ -53,15 +53,18 @@ export function saringLayanan(kata: string): Layanan[] {
   );
 }
 
+// Contoh hasil: "Sel, 29 Des"
+export function formatTanggal(tanggal: Date): string {
+  return tanggal.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
 // LOOP for: buat pilihan tanggal mulai besok, contoh "Sel, 29 Des"
 export function buatPilihanJadwal(jumlahHari: number): string[] {
   const pilihan: string[] = [];
   for (let i = 1; i <= jumlahHari; i++) {
     const tanggal = new Date();
     tanggal.setDate(tanggal.getDate() + i);
-    pilihan.push(
-      tanggal.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' })
-    );
+    pilihan.push(formatTanggal(tanggal));
   }
   return pilihan;
 }

@@ -150,6 +150,11 @@ export const styles = StyleSheet.create({
     width: 44,
   },
 
+  // Prakiraan cuaca
+  cuacaPanel: { alignItems: 'center', flexDirection: 'row', gap: 14, paddingVertical: 14 },
+  cuacaTeks: { color: warna.teks, flexShrink: 1, fontSize: 14, lineHeight: 20 },
+  cuacaSumber: { color: warna.abu, fontSize: 12, marginTop: 6 },
+
   // Bar bawah: harga dan tombol utama
   barBawah: {
     alignItems: 'center',
