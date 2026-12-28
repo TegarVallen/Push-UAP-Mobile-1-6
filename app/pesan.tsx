@@ -1,12 +1,18 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { CuacaJadwal } from '../components/CuacaJadwal';
 import { PilihBarang } from '../components/PilihBarang';
+import { PilihLampiran } from '../components/PilihLampiran';
+import { PilihPenerima } from '../components/PilihPenerima';
+import { TombolLokasi } from '../components/TombolLokasi';
 import { styles, warna } from '../constants/styles';
 import { daftarBarang } from '../data/kosmove';
+import { ambilFoto, pilihDokumen, simpanPermanen } from '../services/berkas';
+import { ambilNama, simpanNama, simpanPesanan } from '../services/penyimpanan';
 import type { JumlahBarang } from '../types/kosmove';
+import type { Lampiran, Penerima } from '../types/perangkat';
 import {
   buatPilihanJadwal,
   cariLayanan,
@@ -29,6 +35,19 @@ export default function FormPesan() {
   const [jadwal, setJadwal] = useState(pilihanJadwal[0]);
   const [jumlah, setJumlah] = useState<JumlahBarang>({});
   const [sudahDikirim, setSudahDikirim] = useState(false);
+  const [koordinatAsal, setKoordinatAsal] = useState(''); // diisi dari GPS
+  const [penerima, setPenerima] = useState<Penerima | null>(null); // diisi dari kontak
+  const [foto, setFoto] = useState<Lampiran | null>(null); // diisi dari kamera
+  const [dokumen, setDokumen] = useState<Lampiran | null>(null); // diisi dari file HP
+
+  const [menyimpan, setMenyimpan] = useState(false);
+
+  // Isi otomatis nama dari pesanan sebelumnya
+  useEffect(() => {
+    ambilNama()
+      .then((tersimpan) => setNama((sekarang) => sekarang || (tersimpan ?? '')))
+      .catch(() => {});
+  }, []);
 
   // Dihitung ulang otomatis setiap jumlah barang berubah
   const totalBerat = hitungTotalBerat(
@@ -41,11 +60,36 @@ export default function FormPesan() {
     setJumlah((lama) => ({ ...lama, [idBarang]: Math.max(0, (lama[idBarang] ?? 0) + selisih) }));
   };
 
-  const kirimPesanan = (): void => {
+  const kirimPesanan = async (): Promise<void> => {
     setSudahDikirim(true);
-    if (!layanan || belumLengkap) {
+    if (!layanan || belumLengkap || menyimpan) {
       return;
     }
+    setMenyimpan(true);
+    try {
+      const fotoTetap = foto ? await simpanPermanen(foto) : undefined;
+      const dokumenTetap = dokumen ? await simpanPermanen(dokumen) : undefined;
+      await simpanPesanan({
+        id: Date.now().toString(),
+        layananId: layanan.id,
+        nama: nama.trim(),
+        asal: asal.trim(),
+        tujuan: tujuan.trim(),
+        jadwal,
+        berat: totalBerat,
+        dibuat: new Date().toISOString(),
+        koordinatAsal: koordinatAsal || undefined,
+        penerima: penerima ?? undefined,
+        foto: fotoTetap,
+        dokumen: dokumenTetap,
+      });
+    } catch {
+      setMenyimpan(false);
+      Alert.alert('Gagal menyimpan', 'Coba tekan Buat pesanan sekali lagi.');
+      return;
+    }
+    // Kalau nama gagal disimpan, pesanan tetap dianggap berhasil
+    await simpanNama(nama.trim()).catch(() => {});
     // replace(): form diganti halaman sukses, jadi tombol back tidak membuka form lagi
     router.replace({
       pathname: '/sukses',
@@ -56,6 +100,10 @@ export default function FormPesan() {
         tujuan: tujuan.trim(),
         jadwal,
         berat: totalBerat,
+        koordinat: koordinatAsal,
+        penerima: penerima ? `${penerima.nama} (${penerima.telepon})` : '',
+        foto: foto ? 'Terlampir' : '',
+        dokumen: dokumen?.nama ?? '',
       },
     });
   };
@@ -93,17 +141,38 @@ export default function FormPesan() {
               <Text style={styles.inputLabel}>{input.label}</Text>
               <TextInput
                 accessibilityLabel={input.label}
-                onChangeText={input.ubah}
+                onChangeText={(teks) => {
+                  input.ubah(teks);
+                  // Alamat diketik ulang berarti koordinat GPS tidak berlaku lagi
+                  if (input.ubah === setAsal) setKoordinatAsal('');
+                }}
                 placeholder={input.contoh}
                 placeholderTextColor={warna.abu}
                 style={styles.input}
                 value={input.nilai}
               />
+              {input.ubah === setAsal ? (
+                <TombolLokasi
+                  onDapat={(hasil) => {
+                    setAsal(hasil.alamat);
+                    setKoordinatAsal(hasil.koordinat);
+                  }}
+                />
+              ) : null}
               {sudahDikirim && !input.nilai.trim() ? (
                 <Text style={styles.pesanSalah}>{input.label} belum diisi</Text>
               ) : null}
             </View>
           ))}
+
+          <Text style={styles.section}>Penerima di kos baru (opsional)</Text>
+          <PilihPenerima penerima={penerima} onUbah={setPenerima} />
+
+          <Text style={styles.section}>Foto barang (opsional)</Text>
+          <PilihLampiran label="Ambil foto" ikon="camera" berkas={foto} ambil={ambilFoto} onUbah={setFoto} pratinjau />
+
+          <Text style={styles.section}>Dokumen pendukung (opsional)</Text>
+          <PilihLampiran label="Pilih dokumen" ikon="document-attach" berkas={dokumen} ambil={pilihDokumen} onUbah={setDokumen} />
 
           <Text style={styles.section}>Jadwal jemput</Text>
           <View style={styles.pilihanBaris}>

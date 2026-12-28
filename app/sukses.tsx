@@ -13,6 +13,10 @@ type DataPesanan = {
   tujuan: string;
   jadwal: string;
   berat: string;
+  koordinat?: string;
+  penerima?: string;
+  foto?: string;
+  dokumen?: string;
 };
 
 export default function Sukses() {
@@ -24,7 +28,11 @@ export default function Sukses() {
     { label: 'Layanan', nilai: layanan?.nama ?? '-' },
     { label: 'Pemesan', nilai: pesanan.nama },
     { label: 'Dari', nilai: pesanan.asal },
+    ...(pesanan.koordinat ? [{ label: 'Titik GPS', nilai: pesanan.koordinat }] : []),
     { label: 'Ke', nilai: pesanan.tujuan },
+    ...(pesanan.penerima ? [{ label: 'Penerima', nilai: pesanan.penerima }] : []),
+    ...(pesanan.foto ? [{ label: 'Foto barang', nilai: pesanan.foto }] : []),
+    ...(pesanan.dokumen ? [{ label: 'Dokumen', nilai: pesanan.dokumen }] : []),
     { label: 'Jadwal', nilai: pesanan.jadwal },
     { label: 'Total berat', nilai: `${pesanan.berat} kg` },
     { label: 'Kendaraan minimal', nilai: rekomendasiKendaraan(Number(pesanan.berat)) },
@@ -46,6 +54,14 @@ export default function Sukses() {
             </View>
           ))}
         </View>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/riwayat')}
+          style={[styles.tombolGaris, { marginTop: 24 }]}
+        >
+          <Text style={styles.tombolGarisTeks}>Lihat riwayat</Text>
+        </Pressable>
 
         {/* dismissTo(): tutup semua halaman di atas beranda */}
         <Pressable
