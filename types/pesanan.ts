@@ -1,3 +1,5 @@
+import type { Lampiran, Penerima } from './perangkat';
+
 export interface Pesanan {
   id: string;
   layananId: number;
@@ -7,4 +9,9 @@ export interface Pesanan {
   jadwal: string;
   berat: number;
   dibuat: string;
+  // Opsional supaya riwayat lama dari Modul 4 tetap terbaca
+  koordinatAsal?: string;
+  penerima?: Penerima;
+  foto?: Lampiran;
+  dokumen?: Lampiran;
 }
