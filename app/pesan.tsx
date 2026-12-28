@@ -2,6 +2,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { CuacaJadwal } from '../components/CuacaJadwal';
 import { PilihBarang } from '../components/PilihBarang';
 import { styles, warna } from '../constants/styles';
 import { daftarBarang } from '../data/kosmove';
@@ -122,6 +123,11 @@ export default function FormPesan() {
                 </Pressable>
               );
             })}
+          </View>
+
+          {/* Data dari API, berubah mengikuti jadwal yang dipilih */}
+          <View style={{ marginTop: 12 }}>
+            <CuacaJadwal jadwal={jadwal} />
           </View>
 
           <Text style={styles.section}>Barang yang dibawa</Text>
