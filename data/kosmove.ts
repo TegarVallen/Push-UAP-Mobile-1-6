@@ -10,6 +10,8 @@ export const daftarLayanan: Layanan[] = [
     kategori: 'pindahan',
     ikon: 'home',
     populer: true,
+    durasi: '3 - 5 jam',
+    termasuk: ['2 petugas angkut', '1 mobil pickup', 'Bongkar muat di kedua kos'],
   },
   {
     id: 2,
@@ -18,6 +20,8 @@ export const daftarLayanan: Layanan[] = [
     harga: 300000,
     kategori: 'angkut',
     ikon: 'bus',
+    durasi: '2 - 4 jam',
+    termasuk: ['2 petugas angkut', '1 mobil pickup', 'Selimut pelindung perabot'],
   },
   {
     id: 3,
@@ -26,6 +30,8 @@ export const daftarLayanan: Layanan[] = [
     harga: 75000,
     kategori: 'packing',
     ikon: 'cube',
+    durasi: '1 - 2 jam',
+    termasuk: ['1 petugas packing', 'Kardus dan lakban', 'Label nama tiap kardus'],
   },
   {
     id: 4,
@@ -34,6 +40,8 @@ export const daftarLayanan: Layanan[] = [
     harga: 35000,
     kategori: 'antar',
     ikon: 'bicycle',
+    durasi: 'Kurang dari 1 jam',
+    termasuk: ['1 kurir motor', 'Box tertutup', 'Foto saat barang sampai'],
   },
 ];
 

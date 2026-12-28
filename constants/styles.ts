@@ -8,6 +8,7 @@ export const warna = {
   latar: '#F6F8FB',
   putih: '#FFFFFF',
   garis: '#E4E8EF',
+  salah: '#B42318',
 };
 
 // EXTERNAL STYLES: dipakai bersama oleh app/ dan components/
@@ -83,4 +84,82 @@ export const styles = StyleSheet.create({
   },
   langkahAngka: { color: warna.putih, fontWeight: '800' },
   langkahTeks: { flex: 1, color: warna.teks, fontSize: 15 },
+
+  // Tombol kedua (Kembali, Batal)
+  tombolGaris: {
+    borderColor: warna.gelap,
+    borderRadius: 10,
+    borderWidth: 1,
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 18,
+  },
+  tombolGarisTeks: { color: warna.gelap, fontSize: 15, fontWeight: '800', textAlign: 'center' },
+
+  // Kotak pencarian dan input form
+  input: {
+    backgroundColor: warna.putih,
+    borderColor: warna.garis,
+    borderRadius: 12,
+    borderWidth: 1,
+    color: warna.teks,
+    fontSize: 15,
+    minHeight: 48,
+    paddingHorizontal: 14,
+  },
+  inputLabel: { color: warna.teks, fontSize: 14, fontWeight: '700', marginBottom: 6, marginTop: 14 },
+  pesanSalah: { color: warna.salah, fontSize: 13, marginTop: 4 },
+  kosong: { color: warna.abu, fontSize: 15, lineHeight: 22, marginBottom: 12 },
+
+  // Pilihan jadwal
+  pilihanBaris: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  pilihan: {
+    borderColor: warna.garis,
+    borderRadius: 10,
+    borderWidth: 1,
+    justifyContent: 'center',
+    minHeight: 44,
+    paddingHorizontal: 14,
+  },
+
+  // Panel putih: detail, daftar barang, ringkasan pesanan
+  panel: {
+    backgroundColor: warna.putih,
+    borderColor: warna.garis,
+    borderRadius: 16,
+    borderWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+  },
+  panelBaris: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 12,
+    justifyContent: 'space-between',
+    minHeight: 52,
+  },
+  panelLabel: { color: warna.abu, fontSize: 14 },
+  panelNilai: { color: warna.teks, flex: 1, fontSize: 15, fontWeight: '700', textAlign: 'right' },
+  tombolJumlah: {
+    alignItems: 'center',
+    borderColor: warna.garis,
+    borderRadius: 10,
+    borderWidth: 1,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+
+  // Bar bawah: harga dan tombol utama
+  barBawah: {
+    alignItems: 'center',
+    backgroundColor: warna.putih,
+    borderTopColor: warna.garis,
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+  },
 });

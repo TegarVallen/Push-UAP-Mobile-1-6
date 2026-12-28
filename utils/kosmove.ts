@@ -1,4 +1,5 @@
-import type { Barang, KategoriLayanan } from '../types/kosmove';
+import { daftarLayanan } from '../data/kosmove';
+import type { Barang, KategoriLayanan, Layanan } from '../types/kosmove';
 
 // CUSTOM FUNCTION: 150000 -> "Rp 150.000"
 export function formatRupiah(nilai: number): string {
@@ -37,4 +38,30 @@ export function getInfoKategori(kategori: KategoriLayanan): { label: string; war
     case 'antar':
       return { label: 'Antar', warna: '#6D28D9' };
   }
+}
+
+// Cari satu layanan dari id di alamat halaman, misalnya /layanan/2
+export function cariLayanan(id: string): Layanan | undefined {
+  return daftarLayanan.find((layanan) => layanan.id === Number(id));
+}
+
+// Saring layanan berdasarkan kata yang diketik di kotak pencarian
+export function saringLayanan(kata: string): Layanan[] {
+  const kunci = kata.trim().toLowerCase();
+  return daftarLayanan.filter((layanan) =>
+    `${layanan.nama} ${layanan.deskripsi}`.toLowerCase().includes(kunci)
+  );
+}
+
+// LOOP for: buat pilihan tanggal mulai besok, contoh "Sel, 29 Des"
+export function buatPilihanJadwal(jumlahHari: number): string[] {
+  const pilihan: string[] = [];
+  for (let i = 1; i <= jumlahHari; i++) {
+    const tanggal = new Date();
+    tanggal.setDate(tanggal.getDate() + i);
+    pilihan.push(
+      tanggal.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' })
+    );
+  }
+  return pilihan;
 }

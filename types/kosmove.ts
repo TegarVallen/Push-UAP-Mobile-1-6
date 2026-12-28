@@ -15,6 +15,8 @@ export type Layanan = {
   kategori: KategoriLayanan;
   ikon: NamaIkon;
   populer?: boolean; // ? = opsional
+  durasi: string;
+  termasuk: string[];
 };
 
 // Bentuk satu objek barang pindahan
@@ -25,3 +27,6 @@ export type Barang = {
   jumlah: number;
   ikon: NamaIkon;
 };
+
+// Jumlah tiap barang di form, contoh: { B1: 1, B4: 2 }
+export type JumlahBarang = Record<string, number>;
