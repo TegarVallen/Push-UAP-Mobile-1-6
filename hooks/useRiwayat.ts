@@ -1,5 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
+import { batalkanPengingat } from '../services/notifikasi';
 import { ambilRiwayat, hapusPesanan } from '../services/penyimpanan';
 import type { Pesanan } from '../types/pesanan';
 
@@ -21,6 +22,7 @@ export function useRiwayat() {
   const hapus = (id: string) => {
     hapusPesanan(id)
       .then(setRiwayat)
+      .then(() => batalkanPengingat(id)) // pesanan hilang, pengingatnya ikut dibatalkan
       .catch(() => setGalat('Pesanan gagal dihapus.'));
   };
 

@@ -10,9 +10,11 @@ import { TombolLokasi } from '../components/TombolLokasi';
 import { styles, warna } from '../constants/styles';
 import { daftarBarang } from '../data/kosmove';
 import { ambilFoto, pilihDokumen, simpanPermanen } from '../services/berkas';
+import { kirimNotifikasiPesanan } from '../services/notifikasi';
 import { ambilNama, simpanNama, simpanPesanan } from '../services/penyimpanan';
 import type { JumlahBarang } from '../types/kosmove';
 import type { Lampiran, Penerima } from '../types/perangkat';
+import type { Pesanan } from '../types/pesanan';
 import {
   buatPilihanJadwal,
   cariLayanan,
@@ -66,10 +68,11 @@ export default function FormPesan() {
       return;
     }
     setMenyimpan(true);
+    let pesanan: Pesanan;
     try {
       const fotoTetap = foto ? await simpanPermanen(foto) : undefined;
       const dokumenTetap = dokumen ? await simpanPermanen(dokumen) : undefined;
-      await simpanPesanan({
+      pesanan = {
         id: Date.now().toString(),
         layananId: layanan.id,
         nama: nama.trim(),
@@ -82,7 +85,8 @@ export default function FormPesan() {
         penerima: penerima ?? undefined,
         foto: fotoTetap,
         dokumen: dokumenTetap,
-      });
+      };
+      await simpanPesanan(pesanan);
     } catch {
       setMenyimpan(false);
       Alert.alert('Gagal menyimpan', 'Coba tekan Buat pesanan sekali lagi.');
@@ -90,6 +94,10 @@ export default function FormPesan() {
     }
     // Kalau nama gagal disimpan, pesanan tetap dianggap berhasil
     await simpanNama(nama.trim()).catch(() => {});
+    // Sama untuk notifikasi: izin ditolak tidak membatalkan pesanan
+    await kirimNotifikasiPesanan(pesanan, layanan.nama).catch((error) =>
+      console.log('Notifikasi gagal dikirim:', error)
+    );
     // replace(): form diganti halaman sukses, jadi tombol back tidak membuka form lagi
     router.replace({
       pathname: '/sukses',
