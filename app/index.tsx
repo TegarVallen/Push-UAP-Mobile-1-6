@@ -5,6 +5,7 @@ import { FlatList, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { KartuBarang } from '../components/KartuBarang';
 import { KartuLayanan } from '../components/KartuLayanan';
+import { PrakiraanCuaca } from '../components/PrakiraanCuaca';
 import { StatusBuka } from '../components/StatusBuka';
 import { styles, warna } from '../constants/styles';
 import { daftarBarang, langkahPemesanan } from '../data/kosmove';
@@ -62,6 +63,10 @@ export default function Beranda() {
         {hasilCari.length === 0 ? (
           <Text style={styles.kosong}>Layanan tidak ditemukan. Coba kata lain, misalnya kasur.</Text>
         ) : null}
+
+        {/* Data dari API Open-Meteo */}
+        <Text style={styles.section}>Cuaca untuk pindahan</Text>
+        <PrakiraanCuaca />
 
         <Text style={styles.section}>Contoh barang pindahan</Text>
         <FlatList
