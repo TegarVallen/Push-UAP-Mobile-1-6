@@ -46,9 +46,14 @@ export default function Beranda() {
         <Text style={styles.judul}>Jasa & layanan pindahan kos</Text>
         <Text style={styles.subjudul}>Dari kos lama ke kos baru, barangmu kami yang urus.</Text>
 
-        <Pressable accessibilityRole="button" onPress={() => router.push('/riwayat')} style={[styles.tombolGaris, { marginTop: 18 }]}>
-          <Text style={styles.tombolGarisTeks}>Riwayat pesanan</Text>
-        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 18 }}>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/riwayat')} style={[styles.tombolGaris, { flex: 1 }]}>
+            <Text style={styles.tombolGarisTeks}>Riwayat</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/notifikasi')} style={[styles.tombolGaris, { flex: 1 }]}>
+            <Text style={styles.tombolGarisTeks}>Notifikasi</Text>
+          </Pressable>
+        </View>
 
         <TextInput
           accessibilityLabel="Cari layanan"
